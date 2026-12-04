@@ -117,7 +117,11 @@ function App() {
 
 					<div className="slides">
 						{state.slideIndex === -1 ? headerSlide : (
-							<button onClick={handlePrev}>‹</button>
+							<button onClick={handlePrev} aria-label="Previous book">
+								<svg viewBox="0 0 24 24" aria-hidden="true">
+									<path d="M15 5l-7 7 7 7" />
+								</svg>
+							</button>
 						)}
 
 						{[...slides].map((slide, i) => {
@@ -125,8 +129,24 @@ function App() {
 							return <Slide slide={slide} offset={offset} key={i} />
 						})}
 
-						<button onClick={handleNext}>
-							{state.slideIndex === 0 - slides.length ? "↫" : "›"}
+						<button
+							onClick={handleNext}
+							aria-label={
+								state.slideIndex === 0 - slides.length
+									? "Back to start"
+									: "Next book"
+							}
+						>
+							{state.slideIndex === 0 - slides.length ? (
+								<svg viewBox="0 0 24 24" aria-hidden="true">
+									<path d="M20 12a8 8 0 1 1-2.3-5.6" />
+									<path d="M20 3.5V7h-3.5" />
+								</svg>
+							) : (
+								<svg viewBox="0 0 24 24" aria-hidden="true">
+									<path d="M9 5l7 7-7 7" />
+								</svg>
+							)}
 						</button>
 					</div>
 				</>
