@@ -1,23 +1,23 @@
 import React, { useState, useEffect, useReducer } from "react"
-import { getAllBooks } from "./services/getAllBooks"
 import Slide from "./components/Slide/Slide"
+import nytSnapshot from "./data/nytSnapshot.json"
 import "./App.scss"
-import apiKey from "./env"
+
+// The NYT Books API was retired, so the list is no longer fetched live.
+// This app now reads a preserved snapshot captured while the API was still active.
+const hardcoverFiction = nytSnapshot.results.lists.find(
+	(list) => list.list_name_encoded === "hardcover-fiction"
+)
 
 function App() {
 	const [bookData, setBookData] = useState([])
 	const [loading, setLoading] = useState(true)
-	const initialUrl = `https://api.nytimes.com/svc/books/v3/lists/current/hardcover-fiction.json?api-key=${apiKey}`
 
-	//lifecycle for fetching NYT API list
+	//lifecycle for loading the preserved NYT snapshot (formerly a live API fetch)
 	useEffect(() => {
-		async function fetchData() {
-			let response = await getAllBooks(initialUrl)
-			setBookData(response.results.books.reverse())
-			setLoading(false)
-		}
-		fetchData()
-	}, [initialUrl])
+		setBookData([...hardcoverFiction.books].reverse())
+		setLoading(false)
+	}, [])
 
 	//lifecycle of keystrokes
 	useEffect(() => {
@@ -27,12 +27,12 @@ function App() {
 				if(ev.key === "ArrowRight") {
 					handleNext()
 				} else if (ev.key === "ArrowLeft") {
-					handlePrev()		
+					handlePrev()
 				}
 			})
 	}, [])
 
-	
+
 	//renaming of API data for integration into carousel
 	let slides = bookData
 
