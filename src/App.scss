@@ -52,20 +52,52 @@ body {
 
 	> button {
 		appearance: none;
-		background: transparent;
-		border: none;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		line-height: 1;
 		color: white;
 		position: absolute;
-		font-size: 5rem;
-		width: 5rem;
-		height: 5rem;
+		padding: 0;
+		width: 4.75rem;
+		height: 4.75rem;
 		top: 85%;
-		transition: opacity 0.3s;
-		opacity: 0.7;
+		// dark circular backing so the arrows read over any book cover
+		background: rgba(0, 0, 0, 0.5);
+		border: 2px solid rgba(255, 255, 255, 0.55);
+		border-radius: 50%;
+		box-shadow: 0 3px 12px rgba(0, 0, 0, 0.5);
+		cursor: pointer;
+		transition: opacity 0.3s, background 0.2s, transform 0.15s;
+		opacity: 0.92;
 		z-index: 5;
+
+		// SVG arrows centre perfectly regardless of font (no glyph metrics)
+		svg {
+			width: 2.3rem;
+			height: 2.3rem;
+			display: block;
+			fill: none;
+			stroke: currentColor;
+			stroke-width: 2.4;
+			stroke-linecap: round;
+			stroke-linejoin: round;
+			filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.7));
+		}
 
 		&:hover {
 			opacity: 1;
+			background: rgba(0, 0, 0, 0.72);
+			transform: scale(1.08);
+		}
+
+		// tactile press: button sinks in and the shadow tucks under it
+		&:active {
+			background: rgba(0, 0, 0, 0.88);
+			transform: scale(0.9);
+			box-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+			transition: transform 0.08s ease, background 0.08s ease,
+				box-shadow 0.08s ease;
 		}
 
 		&:focus {
@@ -192,6 +224,39 @@ body {
 ///turn off the mobile NYT header for Desktop view
 .mobile {
 	display: none;
+}
+
+///persistent link out to the new Open Library edition
+.openLibraryLink {
+	position: fixed;
+	top: 1.25rem;
+	right: 1.25rem;
+	z-index: 10;
+	font-family: Georgia, "Times New Roman", Times, serif;
+	font-size: 1rem;
+	color: cornflowerblue;
+	text-decoration: none;
+	font-weight: bold;
+	padding: 0.6rem 1rem;
+	border: 2px solid cornflowerblue;
+	border-radius: 0.5rem;
+	background: rgba(10, 15, 30, 0.9);
+	box-shadow: 0 3px 12px rgba(0, 0, 0, 0.55);
+	transition: background 0.2s;
+
+	&:hover {
+		background: rgba(100, 149, 237, 0.3);
+	}
+}
+
+///Open Library edition not deployed yet — show as a non-clickable label
+.openLibraryLink.comingSoon {
+	cursor: default;
+	font-style: italic;
+
+	&:hover {
+		background: rgba(10, 15, 30, 0.9);
+	}
 }
 
 ///////////////////
