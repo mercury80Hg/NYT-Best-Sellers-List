@@ -8,7 +8,7 @@ import "./App.scss"
 // While false, the Open Library links show "coming soon" instead of 404ing.
 const OPEN_LIBRARY_READY = false
 // TODO: set this to the deployed Open Library project URL before flipping READY on.
-const OPEN_LIBRARY_URL = "https://mercury80hg.github.io/Open-Library-Best-Sellers-List/"
+const OPEN_LIBRARY_URL = "https://mercury80hg.github.io/Open-Library-List-API/"
 
 // The NYT Books API was retired, so the list is no longer fetched live.
 // This app now reads a preserved snapshot captured while the API was still active.
